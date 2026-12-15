@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Géné Tech — Toute l’électronique, neuve ou venant</title>
+<meta name="description" content="Géné Tech, boutique en ligne basée à HLM Grand Yoff, Dakar : téléphones, tablettes, télévisions, réfrigérateurs, climatiseurs. Neuf, venant et échange. Commande sur WhatsApp, paiement à la livraison.">
+<link rel="icon" href="images/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   RÉGLAGES FACILES À CHANGER
+   ========================================================= */
+:root{
+  --navy:#0B1F3A; --gold:#E0B04A; --gold-dark:#8A5F0A; --blue:#1D5FA8; --red:#D4470F;
+  --muted:#4A5B75; --line:#E3E7EE; --soft:#F4F6FA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff}
+a{color:var(--gold-dark)}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,sans-serif}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- bandeau promo animé ---- */
+.strip{background:var(--gold);color:var(--navy);position:relative;overflow:hidden}
+.strip .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.promo-badge{flex-shrink:0;background:var(--navy);color:#F3D98A;font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:1px;padding:6px 12px;border-radius:6px}
+.marquee-box{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.strip:hover .marquee{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;white-space:nowrap;font-size:14px;font-weight:700}
+.marquee svg{animation:twinkle 2.2s ease-in-out infinite}
+.pulse{flex-shrink:0;background:var(--navy);color:#F3D98A;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;animation:pulse 1.8s ease-in-out infinite}
+.shine{position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);pointer-events:none;animation:shine 4.5s ease-in-out infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shine{0%{left:-30%}60%,100%{left:130%}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6) rotate(45deg)}}
+
+/* ---- en-tête ---- */
+header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:20}
+.head-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:12px}
+.wa-round{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1px solid #CBD3DF}
+.search-row{display:flex;gap:12px;padding-bottom:14px;position:relative}
+.menu-btn{width:52px;min-height:52px;flex-shrink:0;border-radius:10px;border:1px solid #CBD3DF;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.search{flex:1;min-width:0;display:flex;border:1px solid #CBD3DF;border-radius:10px;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:16px;padding:0 16px;min-height:50px;color:var(--navy)}
+.search a{width:58px;flex-shrink:0;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.menu{position:absolute;top:100%;left:24px;z-index:30;width:300px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #CBD3DF;border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(11,31,58,.18);display:none}
+.menu.open{display:block}
+.menu-group>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--navy);font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.menu-group.open>button{background:var(--soft)}
+.menu-group .subs{display:none;flex-direction:column;padding:2px 0 6px 14px;margin-left:14px;border-left:2px solid var(--gold)}
+.menu-group.open .subs{display:flex}
+.subs a,.subs button{color:var(--muted);text-decoration:none;padding:10px 12px;min-height:40px;border:0;background:none;text-align:left;font-size:14px;font-weight:500;cursor:pointer}
+.catbar{border-top:1px solid var(--line);background:var(--soft)}
+.catbar .wrap{display:flex;gap:4px;overflow-x:auto;padding-left:16px;padding-right:16px}
+.catbar button{border:0;background:none;color:var(--navy);font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;padding:14px 12px;min-height:44px;cursor:pointer}
+.catbar button.on{color:var(--gold-dark)}
+
+/* ---- étiquettes brillantes ---- */
+.tag{position:relative;display:inline-block;overflow:hidden;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;padding:6px 12px 6px 18px;border-radius:0 5px 5px 0;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.18)}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:rgba(255,255,255,.9)}
+.tag::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:tagshine 2.8s ease-in-out infinite}
+@keyframes tagshine{0%{left:-70%}55%,100%{left:140%}}
+.tag-neuf{background:linear-gradient(135deg,#22A35A,#0E6B37)}
+.tag-venant{background:linear-gradient(135deg,#3A7BE0,#17479A)}
+.tag-occasion{background:linear-gradient(135deg,#F2B63A,#B9770E);color:var(--navy)}
+.tag-nouveau{background:linear-gradient(135deg,#F0663A,#B8360B)}
+.tag-une{background:linear-gradient(135deg,#F7D77A,#E0B04A 45%,#B8862B);color:var(--navy);font-size:14px;font-family:'Space Grotesk',sans-serif}
+
+/* ---- bannière ---- */
+.hero{padding-top:24px;padding-bottom:8px}
+.hero-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-wrap:wrap;box-shadow:0 8px 30px rgba(11,31,58,.10)}
+.hero-card .tag-une{position:absolute;top:16px;right:16px;z-index:2;transform:rotate(-3deg)}
+.hero-text{flex:1 1 380px;min-width:0;padding:48px 48px 40px 72px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dark)}
+.hero-text h2{margin:0;font-size:46px;line-height:1.05;color:var(--navy)}
+.hero-text p{margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.price-pill{align-self:flex-start;background:var(--gold);color:var(--navy);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;padding:10px 22px;border-radius:999px}
+.hero-link{align-self:flex-start;display:flex;align-items:center;gap:8px;color:var(--navy);text-decoration:none;font-weight:600;padding:12px 0}
+.hero-img{flex:1 1 420px;min-width:0;height:420px;object-fit:cover;display:block}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #CBD3DF;background:rgba(255,255,255,.9);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.arrow.prev{left:14px}.arrow.next{right:14px}
+.dots{display:flex;justify-content:center;gap:4px;padding-top:10px}
+.dots button{width:44px;height:32px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots span{display:block;height:8px;width:8px;border-radius:999px;background:#CBD3DF;transition:width .2s}
+.dots button.on span{width:28px;background:var(--gold)}
+
+/* ---- services ---- */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding-top:20px}
+.service{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.service strong{display:block;font-size:15px}.service span{font-size:13px;color:var(--muted)}
+
+/* ---- titres de sections ---- */
+.sec{padding-top:40px;padding-bottom:24px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.sec-head h2{margin:0;font-size:26px;letter-spacing:1px;text-transform:uppercase}
+.see-all{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-dark);font-size:14px;font-weight:700;letter-spacing:.6px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid #CBD3DF;background:#fff;color:var(--navy)}
+.chips button.on{background:var(--gold);border-color:var(--gold)}
+
+/* ---- fiches produits ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{position:relative;background:#fff;padding:8px 4px 16px;display:flex;flex-direction:column;gap:10px}
+.card .tag{position:absolute;top:14px;right:10px;z-index:1}
+.card .open{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:inherit;display:block;width:100%}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fff}
+.card h3{margin:0;font-family:Inter,sans-serif;font-size:19px;font-weight:400;line-height:1.4;letter-spacing:.3px}
+.card h3 button{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-size:inherit;letter-spacing:inherit}
+.price{margin:0;font-size:24px;font-weight:500;letter-spacing:.3px;color:var(--red)}
+.caps{border-top:1px solid var(--line)}
+.caps div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.caps span:first-child{color:var(--muted)}.caps span:last-child{font-weight:600;white-space:nowrap}
+.details{margin:0;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.row .card{flex:0 0 230px;scroll-snap-align:start}
+.row .card h3{font-size:17px}.row .price{font-size:21px}
+.empty{padding:32px;text-align:center;border:1px dashed #CBD3DF;border-radius:16px;color:var(--muted)}
+.brands{display:flex;flex-wrap:wrap;gap:12px}
+.brands button{min-width:140px;min-height:64px;padding:0 22px;border-radius:14px;border:1px solid #CBD3DF;background:#fff;color:var(--navy);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;cursor:pointer}
+
+/* ---- échange / sav / footer ---- */
+.dark{background:var(--navy);color:#EEEAE4}
+.exchange{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
+.exchange h2{margin:0;font-size:34px;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:#12305A;border-radius:18px;padding:22px}
+.step b{font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--gold)}
+.step h3{margin:8px 0;color:#fff}.step p{margin:0;color:#A9B8CF;line-height:1.5}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--navy);text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:700;min-height:48px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding-top:56px}
+.box{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.box img{width:100%;height:220px;object-fit:cover;display:block}
+.box div{padding:20px 22px}
+.box h2,.sav h2{margin:6px 0;font-size:24px}
+.sav{background:var(--gold);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sav .btns{display:flex;flex-wrap:wrap;gap:10px}
+.sav a{background:var(--navy);color:#F3D98A;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.sav a.white{background:#fff;color:var(--navy)}
+.about{padding-top:56px;padding-bottom:64px;max-width:860px}
+.about p{color:var(--muted);line-height:1.65}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px;padding-top:56px;padding-bottom:40px}
+footer h3{margin:0 0 8px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+footer a,footer span{display:block;color:#A9B8CF;text-decoration:none;font-size:15px;padding:4px 0}
+footer .bottom{border-top:1px solid #2A4A78;padding:18px 24px;text-align:center;font-size:13px;color:#8FA2BD}
+
+/* ---- fenêtre produit ---- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(7,21,40,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{position:relative;background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.close{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer;box-shadow:0 2px 8px rgba(7,21,40,.2);display:flex;align-items:center;justify-content:center}
+.sheet>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.sheet h2{margin:0;font-family:Inter,sans-serif;font-size:22px;font-weight:500;color:var(--blue)}
+.sheet .price{font-size:28px;font-weight:600}
+.opt{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:15px;font-weight:600;cursor:pointer}
+.opt.on{border-color:var(--gold);background:#FBF1D9}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--navy);text-decoration:none;padding:14px;border-radius:12px;font-weight:700;font-size:17px;min-height:52px}
+.more{display:flex;align-items:center;justify-content:center;border:1px solid #CBD3DF;color:var(--navy);text-decoration:none;padding:12px;border-radius:12px;font-weight:600;min-height:48px}
+
+/* ---- barre du bas (téléphone) ---- */
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{color:var(--navy);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-width:64px;min-height:48px;justify-content:center}
+
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .promo-badge{display:none}
+  .hero-text{padding:24px 20px 8px}
+  .hero-text h2{font-size:28px}
+  .hero-img{height:240px}
+  .price-pill{font-size:20px}
+  .arrow{top:auto;bottom:120px;transform:none;width:40px;height:40px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card h3{font-size:15px}.price{font-size:19px}.caps div{font-size:13px}
+  .sec-head h2{font-size:21px}
+  .chips{flex-wrap:nowrap;overflow-x:auto}.chips button{white-space:nowrap}
+  .tabbar{display:flex}
+  body{padding-bottom:76px}
+  .menu{left:16px;width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){.marquee,.shine,.pulse,.tag::after,.marquee svg{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <strong class="promo-badge">PROMO</strong>
+    <div class="marquee-box"><div class="marquee" id="marquee"></div></div>
+    <a href="#offres" class="pulse">Profitez-en</a>
+  </div>
+  <span class="shine" aria-hidden="true"></span>
+</div>
+
+<header>
+  <div class="wrap head-top">
+    <a href="#accueil"><img src="images/logo-gene-tech.png" alt="Géné Tech" width="167" height="54" style="display:block;width:167px;height:54px"></a>
+    <a class="wa-round" id="waHead" aria-label="Écrire sur WhatsApp"><img src="images/whatsapp.png" alt="" width="26" height="26"></a>
+  </div>
+  <div class="wrap search-row">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Catégories" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="search">
+      <label for="recherche" class="sr">Rechercher un produit</label>
+      <input id="recherche" type="search" placeholder="Rechercher (ex. iPhone 15, Fold, iPad)">
+      <a href="#offres" aria-label="Lancer la recherche"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    </div>
+    <nav class="menu" id="menu" aria-label="Catégories"></nav>
+  </div>
+  <nav class="catbar" aria-label="Rayons"><div class="wrap" id="catbar"></div></nav>
+</header>
+
+<h1 class="sr">Géné Tech — toute l’électronique, neuve ou venant, à Dakar</h1>
+
+<main>
+  <section id="accueil" class="wrap hero" aria-label="À la une">
+    <div class="hero-card">
+      <span class="tag tag-une">À la une</span>
+      <div class="hero-text">
+        <span class="kicker" id="hKicker"></span>
+        <h2 id="hTitle"></h2>
+        <p id="hSub"></p>
+        <span class="price-pill" id="hPrice"></span>
+        <a class="hero-link" id="hLink"><img src="images/whatsapp.png" alt="" width="22" height="22"><span id="hCta"></span> →</a>
+      </div>
+      <img class="hero-img" id="hImg" alt="">
+      <button class="arrow prev" id="prev" type="button" aria-label="Offre précédente"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow next" id="next" type="button" aria-label="Offre suivante"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="services">
+      <div class="service"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8740E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><strong>Géné Tech Express</strong><span>Livraison à Dakar et dans les régions</span></div></div>
+      <div class="service"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8740E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><div><strong>Paiement à la livraison</strong><span>Espèces, Wave ou Orange Money</span></div></div>
+      <div class="service"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8740E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Qualité &amp; prix</strong><span>Appareils testés, prix justes</span></div></div>
+      <div class="service"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8740E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg><div><strong>Service client</strong><span>Réponse rapide sur WhatsApp</span></div></div>
+    </div>
+  </section>
+
+  <section id="offres" class="wrap sec" aria-labelledby="offres-titre">
+    <div class="sec-head"><h2 id="offres-titre">Nos meilleures offres</h2><div style="display:flex;align-items:center;gap:14px"><span id="count" style="font-size:14px;color:var(--muted)"></span><button class="see-all" id="seeAll" type="button">VOIR TOUT</button></div></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer les produits"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Aucun produit ne correspond à votre recherche. <a id="waEmpty">Demander sur WhatsApp</a></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="marques-titre">
+    <div class="sec-head"><h2 id="marques-titre">Nos marques</h2></div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <div id="rows"></div>
+
+  <section id="echange" class="dark" aria-labelledby="ech-titre">
+    <div class="wrap exchange">
+      <div><span class="kicker" style="color:var(--gold)">Échange (« troc »)</span><h2 id="ech-titre">Votre ancien appareil vaut de l’argent.</h2><p style="color:#A9B8CF">On estime votre appareil, on le déduit du prix du nouveau. Vous pouvez aussi simplement nous le vendre.</p></div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Envoyez les infos</h3><p>Modèle, stockage, état de la batterie et photos de votre appareil sur WhatsApp.</p></div>
+        <div class="step"><b>2</b><h3>Recevez une estimation</h3><p>On vous donne un prix de reprise, confirmé après vérification.</p></div>
+        <div class="step"><b>3</b><h3>Payez la différence</h3><p>Repartez avec votre nouvel appareil, en espèces, Wave ou Orange Money.</p></div>
+      </div>
+      <a class="btn-gold" id="waEchange" style="align-self:flex-start"><img src="images/whatsapp.png" alt="" width="22" height="22">Faire estimer mon appareil</a>
+    </div>
+  </section>
+
+  <section class="wrap duo" aria-label="Boutique en ligne et service après-vente">
+    <div class="box"><img src="images/banniere-electronique.jpg" alt="Télévision, réfrigérateurs, iPhone et climatiseurs"><div><span class="kicker">Boutique en ligne</span><h2>Commandez en ligne, on vous livre</h2><p style="margin:0;color:var(--muted)">Basés à HLM Grand Yoff, Dakar · Commande sur WhatsApp, paiement à la livraison</p></div></div>
+    <div class="sav"><span style="font-size:13px;font-weight:700;letter-spacing:1px">SERVICE APRÈS-VENTE</span><h2>Un souci avec votre appareil ?</h2><p style="margin:0">Notre équipe vous répond et vous accompagne après l’achat.</p>
+      <div class="btns"><a href="tel:+221771906476">77 190 64 76</a><a href="tel:+221770516543">77 051 65 43</a><a class="white" id="waSav"><img src="images/whatsapp.png" alt="" width="22" height="22">WhatsApp</a></div></div>
+  </section>
+
+  <section class="wrap about" aria-labelledby="qui-titre">
+    <h2 id="qui-titre">Qui sommes-nous ?</h2>
+    <p>Géné Tech vend de l’électronique neuve et venant : téléphones, tablettes, télévisions, réfrigérateurs, climatiseurs et ventilateurs.</p>
+    <p>Chaque appareil est vérifié avant la vente. Vous pouvez commander sur WhatsApp, payer à la livraison et échanger votre ancien appareil contre un nouveau.</p>
+  </section>
+</main>
+
+<footer id="contact" class="dark">
+  <div class="wrap cols">
+    <div><img src="images/logo-gene-tech-fonce.png" alt="Géné Tech — électronique, neuf, venant" width="241" height="80" style="width:241px;height:80px"><p style="color:#A9B8CF;font-size:14px;line-height:1.6">Toute l’électronique, neuve ou venant. Commande sur WhatsApp, paiement à la livraison.</p></div>
+    <div><h3>Nos rayons</h3><div id="footCats"></div></div>
+    <div><h3>À savoir</h3><a href="#qui-titre">Qui sommes-nous ?</a><a href="#echange">Échange et reprise</a><a href="#contact">Conditions de vente</a><a href="#contact">Garantie et SAV</a></div>
+    <div><h3>Nous joindre</h3><a href="tel:+221771906476">Tél. : +221 77 190 64 76</a><a href="tel:+221770516543">Tél. : +221 77 051 65 43</a><a id="waFoot">WhatsApp : 71 037 29 37</a><a href="https://www.tiktok.com/@geneapple00">TikTok : @geneapple00</a><span>Boutique en ligne · HLM Grand Yoff, Dakar</span></div>
+  </div>
+  <div class="bottom">© <span id="year" style="display:inline;padding:0"></span> Géné Tech · Paiement à la livraison · Neuf · Venant · Échange</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="close" id="mClose" type="button" aria-label="Fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img id="mImg" alt="">
+    <div style="display:flex;gap:8px;align-items:center"><span id="mTag"></span><span id="mCat" style="font-size:13px;color:var(--muted)"></span></div>
+    <h2 id="mTitle"></h2>
+    <p class="price" id="mPrice"></p>
+    <p class="details" id="mDetails"></p>
+    <div id="mOpts" role="group" aria-label="Choisir la capacité" style="display:flex;flex-direction:column;gap:8px"></div>
+    <a class="buy" id="mBuy"><img src="images/whatsapp.png" alt="" width="24" height="24"><span id="mBuyLabel"></span></a>
+    <a class="more" id="mMore">Demander plus de photos</a>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Navigation rapide">
+  <a href="#accueil"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>ACCUEIL</a>
+  <a href="#" id="tabMenu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>CATÉGORIES</a>
+  <a href="#recherche"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>CHERCHER</a>
+  <a id="waTab" style="color:var(--gold-dark)"><img src="images/whatsapp.png" alt="" width="24" height="24">WHATSAPP</a>
+</nav>
+
+<script>
+/* =========================================================
+   1) RÉGLAGES — c'est ici qu'on colle le lien du tableau
+   ========================================================= */
+// Lien du tableau Google Sheets publié en CSV (Fichier → Partager → Publier sur le Web → CSV).
+// Laisser vide '' pour utiliser la liste de secours plus bas.
+const LIEN_TABLEAU = '';
+const WHATSAPP = '221710372937';          // numéro WhatsApp (sans + ni espaces)
+const NOM = 'Géné Tech';
+const MESSAGES_BANDEAU = ['Les meilleures offres, testées et garanties','Neuf · Venant · Échange','Paiement à la livraison','Livraison à Dakar et dans les régions','Échangez votre ancien appareil','Appelez-nous : 77 190 64 76 / 77 051 65 43'];
+
+/* =========================================================
+   2) LISTE DE SECOURS (utilisée si le tableau ne répond pas)
+   ========================================================= */
+const SECOURS = [
+ {
+  "titre": "iPhone Duo (pliable)",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Neuf",
+  "details": "Neuf en boîte · eSIM uniquement",
+  "photo": "images/iphone-duo.jpg",
+  "cap1": "512 Go",
+  "prix1": 1900000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 18 Pro Max",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Neuf",
+  "details": "Neuf en boîte · Bordeaux, bleu, argent ou noir",
+  "photo": "images/iphone-18-pro-max.jpg",
+  "cap1": "256 Go",
+  "prix1": 900000,
+  "cap2": "512 Go",
+  "prix2": 1100000,
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 18 Pro",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Bordeaux ou blanc",
+  "photo": "images/iphone-18-pro.jpg",
+  "cap1": "256 Go",
+  "prix1": 850000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 17 Pro",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Orange ou argent",
+  "photo": "images/iphone-17-pro.jpg",
+  "cap1": "256 Go",
+  "prix1": 650000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 17 Pro Max",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Orange ou bleu",
+  "photo": "images/iphone-17-pro-max.jpg",
+  "cap1": "256 Go",
+  "prix1": 720000,
+  "cap2": "512 Go",
+  "prix2": 850000,
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "Samsung Galaxy Z Fold7",
+  "categorie": "Téléphones",
+  "marque": "Samsung",
+  "etat": "Neuf",
+  "details": "Neuf en boîte · Pliable",
+  "photo": "images/galaxy-z-fold7.jpg",
+  "cap1": "",
+  "prix1": 700000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 16 Pro Max",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Version carte SIM · Testé : Face ID, caméra, son, batterie, réseau",
+  "photo": "images/iphone-16-pro-max.jpg",
+  "cap1": "256 Go",
+  "prix1": 495000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 16 Plus",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Bleu, vert d’eau, rose ou blanc",
+  "photo": "images/iphone-16-plus.jpg",
+  "cap1": "128 Go",
+  "prix1": 390000,
+  "cap2": "256 Go",
+  "prix2": 420000,
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 15 Pro",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Version carte SIM · Débloqué · Titane naturel, noir, blanc ou bleu",
+  "photo": "images/iphone-15-pro.jpg",
+  "cap1": "128 Go",
+  "prix1": 380000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 15 Pro Max",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "eSIM · Batterie 85 % et plus · Plusieurs coloris titane",
+  "photo": "images/iphone-15-pro-max.jpg",
+  "cap1": "256 Go",
+  "prix1": 395000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "oui",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 14 Pro",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Testé : Face ID, caméras, écran",
+  "photo": "images/iphone-14-pro.jpg",
+  "cap1": "128 Go",
+  "prix1": 290000,
+  "cap2": "256 Go",
+  "prix2": 320000,
+  "cap3": "512 Go",
+  "prix3": 370000,
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 14 Pro Max",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Neuf",
+  "details": "Neuf en boîte · Or, violet, argent ou noir",
+  "photo": "images/iphone-14-pro-max.jpg",
+  "cap1": "256 Go",
+  "prix1": 360000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 14",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Version carte SIM · Débloqué · Violet",
+  "photo": "images/iphone-14.jpg",
+  "cap1": "128 Go",
+  "prix1": 200000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 12 Pro",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Coloris or",
+  "photo": "images/iphone-12-pro.jpg",
+  "cap1": "128 Go",
+  "prix1": 170000,
+  "cap2": "256 Go",
+  "prix2": 190000,
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone 12",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Débloqué toutes puces · Blanc, rouge ou violet",
+  "photo": "images/iphone-12.jpg",
+  "cap1": "64 Go",
+  "prix1": 135000,
+  "cap2": "128 Go",
+  "prix2": 145000,
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPhone XR",
+  "categorie": "Téléphones",
+  "marque": "iPhone",
+  "etat": "Venant",
+  "details": "Débloqué toutes puces · Bleu, rouge, corail ou blanc",
+  "photo": "images/iphone-xr.jpg",
+  "cap1": "128 Go",
+  "prix1": 99000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "iPad 11e génération",
+  "categorie": "Tablettes",
+  "marque": "iPad",
+  "etat": "Venant",
+  "details": "Puce A16 · Coloris bleu ou argent",
+  "photo": "images/ipad-11.jpg",
+  "cap1": "128 Go",
+  "prix1": 290000,
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "Smart TV",
+  "categorie": "Téléviseurs",
+  "marque": "Smart TV",
+  "etat": "",
+  "details": "Plusieurs tailles disponibles",
+  "photo": "images/smart-tv.jpg",
+  "cap1": "",
+  "prix1": "",
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "Réfrigérateurs",
+  "categorie": "Électroménager",
+  "marque": "Réfrigérateurs",
+  "etat": "",
+  "details": "Frigos, congélateurs et américains",
+  "photo": "images/refrigerateurs.jpg",
+  "cap1": "",
+  "prix1": "",
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "Climatiseur split",
+  "categorie": "Climatisation",
+  "marque": "Climatiseurs split",
+  "etat": "",
+  "details": "Plusieurs puissances disponibles",
+  "photo": "images/climatiseur-split.jpg",
+  "cap1": "",
+  "prix1": "",
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ },
+ {
+  "titre": "Climatiseur mobile & ventilateur",
+  "categorie": "Climatisation",
+  "marque": "Climatiseurs mobiles & ventilateurs",
+  "etat": "",
+  "details": "Climatiseurs mobiles et ventilateurs sur pied",
+  "photo": "images/climatiseur-mobile-ventilateur.jpg",
+  "cap1": "",
+  "prix1": "",
+  "cap2": "",
+  "prix2": "",
+  "cap3": "",
+  "prix3": "",
+  "nouveau": "non",
+  "visible": "oui"
+ }
+];
+
+/* =========================================================
+   3) LE RESTE DU CODE (pas besoin d'y toucher)
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const wa = (msg) => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' CFA';
+const norm = (t) => String(t || '').trim();
+const oui = (t) => /^(oui|o|yes|1|x)$/i.test(norm(t));
+
+function photoUrl(p) {
+  p = norm(p);
+  const m = p.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : p;
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift().map((h) => norm(h).toLowerCase());
+  return rows.filter((r) => r.some((c) => norm(c))).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+function prepare(list) {
+  return list.filter((r) => norm(r.titre) && (norm(r.visible) === '' || oui(r.visible))).map((r) => {
+    const opts = [];
+    for (let i = 1; i <= 3; i++) {
+      const prix = parseInt(String(r['prix' + i] || '').replace(/\D/g, ''), 10);
+      if (prix) opts.push({ cap: norm(r['cap' + i]) || 'Prix', prix });
+    }
+    const etat = norm(r.etat);
+    return { titre: norm(r.titre), cat: norm(r.categorie) || 'Autres', marque: norm(r.marque), etat, details: norm(r.details), photo: photoUrl(r.photo), opts, nouveau: oui(r.nouveau) };
+  });
+}
+const priceLabel = (p) => !p.opts.length ? 'Prix sur demande' : (p.opts.length > 1 ? 'Dès ' : '') + fmt(Math.min(...p.opts.map((o) => o.prix)));
+const tagHTML = (etat, extra) => etat ? '<span class="tag tag-' + esc(etat.toLowerCase()) + (extra ? ' ' + extra : '') + '">' + esc(etat) + '</span>' : '';
+
+let PRODUITS = [], filtre = 'Tous', recherche = '', slide = 0, timer;
+
+function cardHTML(p, i) {
+  const caps = p.opts.length > 1 ? '<div class="caps">' + p.opts.map((o) => '<div><span>' + esc(o.cap) + '</span><span>' + fmt(o.prix) + '</span></div>').join('') + '</div>' : '';
+  return '<article class="card">' + tagHTML(p.etat) +
+    '<button class="open" type="button" data-i="' + i + '" aria-label="Voir ' + esc(p.titre) + '"><img loading="lazy" src="' + esc(p.photo) + '" alt="' + esc(p.titre) + '"></button>' +
+    '<h3><button type="button" data-i="' + i + '">' + esc(p.titre) + '</button></h3>' +
+    '<p class="price">' + priceLabel(p) + '</p>' + caps +
+    (p.details ? '<p class="details">' + esc(p.details) + '</p>' : '') + '</article>';
+}
+function cats() { return [...new Set(PRODUITS.map((p) => p.cat))]; }
+function matches(p) {
+  if (filtre === 'Neuf' || filtre === 'Venant' || filtre === 'Occasion') { if (p.etat !== filtre) return false; }
+  else if (filtre.startsWith('cat:')) { if (p.cat !== filtre.slice(4)) return false; }
+  else if (filtre.startsWith('marque:')) { if (p.marque !== filtre.slice(7)) return false; }
+  const q = recherche.toLowerCase();
+  return !q || (p.titre + ' ' + p.details + ' ' + p.marque + ' ' + p.cat).toLowerCase().includes(q);
+}
+function renderGrid() {
+  const list = PRODUITS.map((p, i) => [p, i]).filter(([p]) => matches(p));
+  $('grid').innerHTML = list.map(([p, i]) => cardHTML(p, i)).join('');
+  $('empty').hidden = list.length > 0;
+  $('count').textContent = list.length + (list.length > 1 ? ' produits' : ' produit');
+  const chips = ['Tous', 'Neuf', 'Venant'].concat(cats().map((c) => 'cat:' + c));
+  $('chips').innerHTML = chips.map((c) => '<button type="button" data-f="' + esc(c) + '" class="' + (c === filtre ? 'on' : '') + '" aria-pressed="' + (c === filtre) + '">' + esc(c.replace(/^cat:/, '')) + '</button>').join('');
+  $('catbar').innerHTML = ['Tous'].concat(cats().map((c) => 'cat:' + c)).map((c) => '<button type="button" data-f="' + esc(c) + '" class="' + (c === filtre ? 'on' : '') + '">' + esc(c === 'Tous' ? 'Meilleures offres' : c.slice(4)) + '</button>').join('') + '<button type="button" data-go="echange">Échange</button>';
+}
+function setFiltre(f) { filtre = f; renderGrid(); $('offres').scrollIntoView({ behavior: 'smooth' }); }
+
+function renderStatic() {
+  const items = MESSAGES_BANDEAU.map((m) => '<span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#0B1F3A"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>' + esc(m) + '</span>').join('');
+  $('marquee').innerHTML = '<div style="display:flex">' + items + '</div><div style="display:flex" aria-hidden="true">' + items + '</div>';
+  const general = wa('Bonjour ' + NOM + ', je voudrais connaître vos prix et vos disponibilités.');
+  ['waHead', 'waFoot', 'waTab', 'waEmpty'].forEach((id) => { $(id).href = general; });
+  $('waEchange').href = wa('Bonjour ' + NOM + ', je voudrais faire estimer mon appareil pour un échange.');
+  $('waSav').href = wa('Bonjour ' + NOM + ', j’ai besoin du service après-vente.');
+  $('year').textContent = new Date().getFullYear();
+}
+function renderAll() {
+  renderGrid();
+  // menu ☰ : rubriques et sous-parties fabriquées à partir du tableau
+  const groups = cats().map((c) => ({ label: c, subs: [['Tout voir', 'cat:' + c]].concat([...new Set(PRODUITS.filter((p) => p.cat === c && p.marque).map((p) => p.marque))].map((m) => [m, 'marque:' + m])) }));
+  $('menu').innerHTML = groups.map((g, k) => '<div class="menu-group' + (k === 0 ? ' open' : '') + '"><button type="button" class="mg">' + esc(g.label) + '<span aria-hidden="true" style="color:var(--gold-dark)">▸</span></button><div class="subs">' + g.subs.map((s) => '<button type="button" data-f="' + esc(s[1]) + '">' + esc(s[0]) + '</button>').join('') + '</div></div>').join('') +
+    '<div class="menu-group"><button type="button" class="mg">Échange<span aria-hidden="true">▸</span></button><div class="subs"><a href="#echange">Faire estimer mon appareil</a></div></div>' +
+    '<div class="menu-group"><button type="button" class="mg">Contact<span aria-hidden="true">▸</span></button><div class="subs"><a href="#contact">Appeler ou écrire</a></div></div>';
+  // marques
+  const marques = [...new Set(PRODUITS.filter((p) => p.cat === cats()[0] && p.marque).map((p) => p.marque))];
+  $('brands').innerHTML = marques.map((m) => '<button type="button" data-f="marque:' + esc(m) + '">' + esc(m) + '</button>').join('');
+  // rangées
+  const idx = (p) => PRODUITS.indexOf(p);
+  const rows = [['Nouveaux arrivages', PRODUITS.filter((p) => p.nouveau), true]].concat(cats().map((c) => [c, PRODUITS.filter((p) => p.cat === c), false]));
+  $('rows').innerHTML = rows.filter((r) => r[1].length).map((r) => '<section class="wrap sec" aria-label="' + esc(r[0]) + '"><div class="sec-head"><h2>' + esc(r[0]) + '</h2><button class="see-all" type="button" data-f="' + (r[2] ? 'Tous' : 'cat:' + esc(r[0])) + '">VOIR TOUT →</button></div><div class="row">' +
+    r[1].map((p) => cardHTML(r[2] ? Object.assign({}, p, { etat: 'Nouveau' }) : p, idx(p))).join('') + '</div></section>').join('');
+  $('footCats').innerHTML = cats().map((c) => '<a href="#offres" data-f="cat:' + esc(c) + '">' + esc(c) + '</a>').join('');
+  // bannière : 1 slide générale + 3 nouveautés + échange
+  const nouveaux = PRODUITS.filter((p) => p.nouveau && p.opts.length).slice(0, 3);
+  SLIDES = [{ k: NOM, t: 'Toute l’électronique, au même endroit', s: 'Téléphones, télévisions, réfrigérateurs, climatiseurs, tablettes… neufs ou venant.', p: 'Neuf · Venant · Échange', img: 'images/banniere-electronique.jpg', cta: 'Demander un prix sur WhatsApp', href: wa('Bonjour ' + NOM + ', je voudrais connaître vos prix et vos disponibilités.') }]
+    .concat(nouveaux.map((p) => ({ k: (p.marque || p.cat) + (p.etat ? ' · ' + p.etat : ''), t: p.titre, s: p.details, p: priceLabel(p), img: p.photo, cta: 'Commander sur WhatsApp', href: wa('Bonjour ' + NOM + ', je suis intéressé(e) par : ' + p.titre + '.') })))
+    .concat([{ k: 'Échange', t: 'Votre ancien appareil vaut de l’argent', s: 'On l’estime, on le reprend, vous ne payez que la différence.', p: 'Estimation gratuite', img: 'images/banniere-echange.jpg', cta: 'Faire estimer mon appareil', href: wa('Bonjour ' + NOM + ', je voudrais faire estimer mon appareil pour un échange.') }]);
+  showSlide(0); startTimer();
+}
+let SLIDES = [];
+function showSlide(i) {
+  slide = (i + SLIDES.length) % SLIDES.length; const s = SLIDES[slide];
+  $('hKicker').textContent = s.k; $('hTitle').textContent = s.t; $('hSub').textContent = s.s; $('hPrice').textContent = s.p;
+  $('hCta').textContent = s.cta; $('hLink').href = s.href; $('hImg').src = s.img; $('hImg').alt = s.t;
+  $('dots').innerHTML = SLIDES.map((x, k) => '<button type="button" data-s="' + k + '" class="' + (k === slide ? 'on' : '') + '" aria-label="Voir l’offre ' + (k + 1) + '"><span></span></button>').join('');
+}
+function startTimer() { clearInterval(timer); timer = setInterval(() => showSlide(slide + 1), 6000); }
+
+let current = null, opt = 0;
+function openModal(i) {
+  current = PRODUITS[i]; opt = 0; const p = current; if (!p) return;
+  $('mImg').src = p.photo; $('mImg').alt = p.titre; $('mTitle').textContent = p.titre;
+  $('mTag').innerHTML = tagHTML(p.etat); $('mCat').textContent = p.cat + (p.marque ? ' · ' + p.marque : '');
+  $('mDetails').textContent = p.details;
+  $('mMore').href = wa('Bonjour ' + NOM + ', pouvez-vous m’envoyer plus de photos de : ' + p.titre + ' ?');
+  updateModal(); $('modal').classList.add('open'); $('mClose').focus();
+}
+function updateModal() {
+  const p = current, o = p.opts[opt];
+  $('mPrice').textContent = o ? fmt(o.prix) : 'Prix sur demande';
+  $('mOpts').innerHTML = p.opts.length > 1 ? '<strong style="font-size:14px">Choisissez la capacité</strong>' + p.opts.map((x, k) => '<button type="button" class="opt' + (k === opt ? ' on' : '') + '" data-o="' + k + '" aria-pressed="' + (k === opt) + '"><span>' + esc(x.cap) + '</span><span>' + fmt(x.prix) + '</span></button>').join('') : '';
+  $('mBuyLabel').textContent = o ? 'Acheter sur WhatsApp' : 'Demander le prix sur WhatsApp';
+  $('mBuy').href = wa('Bonjour ' + NOM + ', je suis intéressé(e) par : ' + p.titre + (o ? (o.cap !== 'Prix' ? ' ' + o.cap : '') + ' à ' + fmt(o.prix) : '') + '.');
+}
+function closeModal() { $('modal').classList.remove('open'); }
+
+/* ---- clics ---- */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-i],[data-f],[data-s],[data-o],[data-go],.mg,#menuBtn,#tabMenu,#prev,#next,#mClose,#seeAll');
+  if (!t) { if (!e.target.closest('#menu')) $('menu').classList.remove('open'); return; }
+  if (t.id === 'menuBtn' || t.id === 'tabMenu') { e.preventDefault(); const o = $('menu').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', o); if (t.id === 'tabMenu') window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (t.classList.contains('mg')) { t.parentNode.classList.toggle('open'); return; }
+  if (t.id === 'prev') { showSlide(slide - 1); startTimer(); return; }
+  if (t.id === 'next') { showSlide(slide + 1); startTimer(); return; }
+  if (t.id === 'mClose') { closeModal(); return; }
+  if (t.id === 'seeAll') { recherche = ''; $('recherche').value = ''; setFiltre('Tous'); return; }
+  if (t.dataset.go) { document.getElementById(t.dataset.go).scrollIntoView({ behavior: 'smooth' }); return; }
+  if (t.dataset.s) { showSlide(+t.dataset.s); startTimer(); return; }
+  if (t.dataset.o) { opt = +t.dataset.o; updateModal(); return; }
+  if (t.dataset.i) { openModal(+t.dataset.i); return; }
+  if (t.dataset.f) { e.preventDefault(); $('menu').classList.remove('open'); setFiltre(t.dataset.f); }
+});
+$('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); $('menu').classList.remove('open'); } });
+$('recherche').addEventListener('input', (e) => { recherche = e.target.value.trim(); renderGrid(); });
+
+/* ---- démarrage : on lit le tableau, sinon la liste de secours ---- */
+renderStatic();
+PRODUITS = prepare(SECOURS); renderAll();
+if (LIEN_TABLEAU) {
+  fetch(LIEN_TABLEAU + (LIEN_TABLEAU.includes('?') ? '&' : '?') + 't=' + Date.now())
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((txt) => { const list = prepare(parseCSV(txt)); if (list.length) { PRODUITS = list; renderAll(); } })
+    .catch(() => { /* on garde la liste de secours */ });
+}
+</script>
+</body>
+</html>

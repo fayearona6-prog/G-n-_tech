@@ -1,0 +1,61 @@
+SITE GÉNÉ TECH — COMMENT LE METTRE EN LIGNE ET LE MODIFIER
+============================================================
+
+CE QU'IL Y A DANS CE DOSSIER
+- index.html : le site (design + code)
+- images/    : les photos et le logo
+Les produits sont lus dans un tableau Google Sheets (voir étape B).
+Tant que le tableau n'est pas branché, le site affiche une liste de secours
+déjà incluse dans index.html.
+
+------------------------------------------------------------
+A. METTRE LE SITE EN LIGNE SUR NETLIFY (une seule fois)
+------------------------------------------------------------
+1. Créer un compte sur github.com
+2. Bouton « New » → nom du dépôt : gene-tech → « Create repository »
+3. « uploading an existing file » → glisser index.html, LISEZ-MOI.txt
+   et le dossier images → « Commit changes »
+4. Aller sur netlify.com → « Sign up » → choisir « GitHub »
+5. « Add new site » → « Import an existing project » → « GitHub »
+   → choisir gene-tech
+6. Laisser « Build command » vide, « Publish directory » vide (ou « . »)
+   → « Deploy »
+7. Le site est en ligne à une adresse du type gene-tech.netlify.app
+   (on peut la renommer : Site configuration → Change site name)
+8. Nom de domaine : Domain management → Add a domain → suivre les
+   réglages DNS affichés par Netlify chez le vendeur du domaine.
+À chaque modification sur GitHub, Netlify remet le site à jour tout seul.
+
+------------------------------------------------------------
+B. BRANCHER LE TABLEAU GOOGLE SHEETS (une seule fois)
+------------------------------------------------------------
+1. Mettre gene-tech-produits.xlsx sur Google Drive
+2. L'ouvrir → Fichier → « Enregistrer au format Google Sheets »
+3. Fichier → Partager → « Publier sur le Web »
+   - choisir la feuille « Produits »
+   - choisir « Valeurs séparées par des virgules (.csv) »
+   - « Publier » → copier le lien
+4. Sur GitHub, ouvrir index.html → crayon ✏️ → trouver la ligne :
+       const LIEN_TABLEAU = '';
+   et coller le lien entre les apostrophes :
+       const LIEN_TABLEAU = 'https://docs.google.com/...output=csv';
+   → « Commit changes ». Netlify met le site à jour tout seul.
+
+------------------------------------------------------------
+C. AU QUOTIDIEN (le client, depuis l'appli Google Sheets)
+------------------------------------------------------------
+- Changer un prix : modifier la case → visible sur le site en quelques minutes
+- Ajouter un produit : ajouter une ligne
+- Produit vendu / en rupture : mettre « non » dans la colonne visible
+- Mettre en avant : mettre « oui » dans la colonne nouveau
+- Nouvelle photo : la mettre sur Google Drive, la partager
+  « Tous les utilisateurs disposant du lien », coller le lien dans photo
+- Ne jamais toucher la ligne 1 (titres des colonnes)
+- En cas d'erreur : Fichier → Historique des versions
+
+------------------------------------------------------------
+D. CE QUI SE CHANGE DANS index.html (en haut du code)
+------------------------------------------------------------
+- WHATSAPP : numéro WhatsApp des boutons
+- MESSAGES_BANDEAU : les phrases du bandeau promo qui défile
+- Les numéros d'appel et l'adresse sont écrits dans la page
